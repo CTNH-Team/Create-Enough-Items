@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Mixin(value = EmiStackList.class, remap = false)
 public class EmiStackListMixin {
@@ -20,6 +20,6 @@ public class EmiStackListMixin {
                        remap = false),
               remap = false)
     private static void cei$reload(List<EmiStack> stacks) {
-        EmiStackList.stacks = Collections.synchronizedList(stacks);
+        EmiStackList.stacks = new CopyOnWriteArrayList<>(stacks);
     }
 }
