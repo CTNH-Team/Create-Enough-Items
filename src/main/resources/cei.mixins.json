@@ -14,6 +14,7 @@
   "client": [
     "emi.EmiApiTagExpandMixin",
     "emi.EmiRecipesMixin",
+    "emi.EmiReloadManagerMixin",
     "emi.EmiScreenManagerInputMixin",
     "emi.EmiScreenManagerScreenSpaceMixin",
     "emi.EmiSearchMixin",
